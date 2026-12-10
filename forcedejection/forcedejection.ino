@@ -5,16 +5,20 @@
 Adafruit_DPS310 dps;
 Servo servo;
 
-const int servoDataPin = 4;
-
+// actual constants
 const float mToFt = 3.28084;
+
+// configurables
+const int servoDataPin = 4;
 
 const float relativeEjectionHeightFt = 2.0;
 
 const int idleDegrees = 5;
 const int actuationDegrees = 28;
 
+// set every time used
 const float beginningAltitudeHPa = 1006;
+
 float beginningAltitudeM;
 float beginningAltitudeFt;
 
