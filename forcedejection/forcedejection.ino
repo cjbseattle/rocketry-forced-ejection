@@ -1,10 +1,11 @@
+#include <Wire.h>
 #include <Adafruit_DPS310.h>
 #include <Servo.h>
 
 Adafruit_DPS310 dps;
 Servo servo;
 
-const bool test = false;
+const int servoDataPin = 4;
 
 const float mToFt = 3.28084;
 
@@ -17,15 +18,19 @@ const float beginningAltitudeHPa = 1006;
 float beginningAltitudeM;
 float beginningAltitudeFt;
 
-void setup() {
-  servo.attach(3);
+TwoWire i2cWire(D16, D17);
 
-  Serial.begin(9600);
-  Serial.println("init");
+void setup() {
+  servo.attach(servoDataPin);
+
+  // i2cWire.begin();
+
+  Serial.begin(115200);
+  Serial.println("\ninit");
 
   Serial.println("DPS310");
 
-  if (!dps.begin_I2C()) {
+  if (!dps.begin_I2C((uint8_t)DPS310_I2CADDR_DEFAULT, &i2cWire)) {
     Serial.println("Failed to find DPS");
     while (1)
       yield();
@@ -44,15 +49,9 @@ void loop() {
 
   float deltaAltitudeFt = altitudeFt - beginningAltitudeFt;
 
-  if (test) {
-    delay(500);
-    servo.write(actuationDegrees);
-    delay(500);
-  } else {
-    if (deltaAltitudeFt > relativeEjectionHeightFt)
-      while (true)
-        servo.write(actuationDegrees);
-  }
+  if (deltaAltitudeFt > relativeEjectionHeightFt)
+    while (true)
+      servo.write(actuationDegrees);
 
   Serial.print("Altitude: ");
   Serial.print(altitudeFt);
@@ -63,13 +62,4 @@ void loop() {
   Serial.println("ft\n");
 
   Serial.println();
-  // for (int pos = 0; pos <= 90; pos += 1) { // goes from 0 degrees to 180 degrees
-  //   // in steps of 1 degree
-  //   servo.write(pos);              // tell servo to go to position in variable 'pos'
-  //   delay(15);                       // waits 15 ms for the servo to reach the position
-  // }
-  // for (int pos = 90; pos >= 0; pos -= 1) { // goes from 180 degrees to 0 degrees
-  //   servo.write(pos);              // tell servo to go to position in variable 'pos'
-  //   delay(15);                       // waits 15 ms for the servo to reach the position
-  // }
 }
