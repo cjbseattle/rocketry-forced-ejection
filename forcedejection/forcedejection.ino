@@ -13,8 +13,8 @@ const int servoDataPin = 4;
 
 const float relativeEjectionHeightFt = 2.0;
 
-const int idleDegrees = 5;
-const int actuationDegrees = 28;
+const int idleDegrees = 4;
+const int actuationDegrees = 18;
 
 // set every time used
 const float beginningAltitudeHPa = 1006;
