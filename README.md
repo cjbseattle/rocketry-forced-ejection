@@ -2,16 +2,12 @@
 
 *code for forced ejection SO THAT IF MY LAPTOP DIES AGAIN WE CAN ACCESS THIS!!!!!!!!*
 
-## dependencies (see below for installation instructions):
-- Adafruit_DPS310 (and its own dependencies)
-- Servo
-- Wire
-
-
-### installation instructions:
+## installation instructions:
 1. install the [DPS310 library](https://learn.adafruit.com/adafruit-dps310-precision-barometric-pressure-sensor/arduino#library-installation-3054878) to your system
 
-2. install the sparkfun artemis thing plus bootloader, board manager, and libraries using [this tutorial](https://learn.sparkfun.com/tutorials/artemis-development-with-arduino#arduino-installation) 
+2. install the sparkfun artemis thing plus bootloader, board manager, and libraries using [this tutorial](https://learn.sparkfun.com/tutorials/artemis-development-with-arduino#arduino-installation)
+
+if i forgot something here then umm... my bad
 
 ## user instructions
 
