@@ -1,6 +1,6 @@
 # rocketry-forced-ejection
 
-*code for forced ejection SO THAT IF MY LAPTOP DIES AGAIN WE CAN ACCESS THIS!!!!!!!!*
+*code and files for forced ejection SO THAT IF MY LAPTOP DIES AGAIN WE CAN ACCESS THIS!!!!!!!!*
 
 ## installation instructions:
 1. install the [DPS310 library](https://learn.adafruit.com/adafruit-dps310-precision-barometric-pressure-sensor/arduino#library-installation-3054878) to your system
